@@ -91,6 +91,11 @@ const CONFIG = {
     // "UnqualifiedLead" event instead.
     metaLeadTargetIndustryOnly: true,
 
+    // Overrides the above: Meta's "Lead" fires only for yellow/green leads in
+    // a D2D or insurance industry. Red or "Other" fires "UnqualifiedLead".
+    // Ads optimise on Lead, so this keeps them learning from qualified leaders.
+    metaLeadQualifiedOnly: true,
+
     // Yellow and green both land here — VSL + booking calendar.
     offerPage: "/campaigns/main/offer.html",
 

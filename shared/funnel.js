@@ -417,11 +417,22 @@
     var inTargetIndustry = formData.industry !== "other";
     var metaQualified = leadScore !== "red" && inTargetIndustry;
     try { localStorage.setItem("iotaLeadQualified", metaQualified ? "1" : "0"); } catch (e) {}
+    // Campaigns with metaLeadQualifiedOnly send Lead only for yellow/green
+    // leads in a target industry, so Meta learns from qualified leaders
+    // instead of every form fill. Green leads with 25+ reps also fire
+    // TopLeader so that audience can be built and optimised on later.
     if (typeof fbq === "function") {
-      if (!CONFIG.routing.metaLeadTargetIndustryOnly || inTargetIndustry) {
-        fbq("track", "Lead");
+      var sendLead = CONFIG.routing.metaLeadQualifiedOnly
+        ? metaQualified
+        : (!CONFIG.routing.metaLeadTargetIndustryOnly || inTargetIndustry);
+      if (sendLead) {
+        fbq("track", "Lead", { lead_score: leadScore });
       } else {
-        fbq("trackCustom", "UnqualifiedLead");
+        fbq("trackCustom", "UnqualifiedLead", { lead_score: leadScore });
+      }
+      var bigTeam = formData.teamSizeValue === "25_49" || formData.teamSizeValue === "50_plus";
+      if (CONFIG.routing.metaLeadQualifiedOnly && leadScore === "green" && inTargetIndustry && bigTeam) {
+        fbq("trackCustom", "TopLeader");
       }
     }
 
