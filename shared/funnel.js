@@ -454,7 +454,8 @@
         payload.industry = payload.industryOther;
       }
       delete payload.industryOther;
-
+      // The call time promised on the thank-you page, for the first text.
+      if (CONFIG.setupCall) payload.call_when = CONFIG.setupCall.when();
 
       fetch(endpoint, {
         method: "POST",
@@ -464,6 +465,18 @@
       }).catch(function () {
         // Silently continue — don't block the user on a network error
       });
+
+      // Campaigns with leadAlertUrl also ring the closer's phone directly.
+      if (CONFIG.integrations.leadAlertUrl) {
+        var tz = "";
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+        fetch(CONFIG.integrations.leadAlertUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.assign({}, payload, { tz: tz })),
+          keepalive: true,
+        }).catch(function () {});
+      }
     }
 
     // Routing runs off the lead score, not the income band on its own.

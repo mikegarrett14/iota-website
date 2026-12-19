@@ -53,6 +53,10 @@ const CONFIG = {
     // Leave empty to skip form POST (data still saved to localStorage)
     formWebhookUrl: "https://services.leadconnectorhq.com/hooks/m815cyhHHAW2XchGWmPu/webhook-trigger/90212619-297c-46e1-93ed-81afc56c19a1",
 
+    // Tells the IOTA platform about the lead right away so Braden's phone
+    // rings in seconds. Runs alongside the webhook above. Empty = off.
+    leadAlertUrl: "https://lgnmmkebjdiljdobdber.supabase.co/functions/v1/lead-alert",
+
     // Calendar embed URL (Calendly, GoHighLevel, etc.)
     // Pasted directly into an <iframe> on the high-intent page
     calendarEmbedUrl: "https://system.iotacompany.com/widget/booking/CCB7nqri3v3VJY0tjzrB",
