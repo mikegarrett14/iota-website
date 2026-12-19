@@ -10,7 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../shared/styles.css?v=12" />
-  <script src="/campaigns/main/config.js?v=13"></script>
+  <script src="/campaigns/main/config.js?v=14"></script>
+  <style>
+    /* This page only: the line under the phone question */
+    .step-note { font-size: 1rem; line-height: 1.5; margin: -0.5rem auto 1.25rem; max-width: 34rem; text-align: center; text-wrap: pretty; }
+  </style>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -120,6 +124,7 @@
       <!-- ── STEP 3: Phone ─────────────────────────────────────────────── -->
       <div class="step hidden" id="step-3">
         <p class="step-question">What is your <strong>phone number?</strong></p>
+        <p class="step-note">If you qualify, we&rsquo;ll text and call with an optional 10&#8209;minute setup call to help you plug this into your Instagram so it actually brings you recruiting calls.</p>
         <div class="phone-row">
           <div class="phone-country">US +1</div>
           <input type="tel" id="phone" placeholder="(555) 000-0000" autocomplete="tel" />

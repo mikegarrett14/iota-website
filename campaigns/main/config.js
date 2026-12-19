@@ -62,6 +62,32 @@ const CONFIG = {
     calendarEmbedUrl: "https://system.iotacompany.com/widget/booking/CCB7nqri3v3VJY0tjzrB",
   },
 
+  // ── SETUP CALL ──────────────────────────────────────────────────────────────
+  // Shown on the thank-you page. Hours are in the visitor's own time zone.
+  // Change `fromNumber` here when Braden gets a direct number.
+  setupCall: {
+    fromNumber: "385-233-3871",
+    startHour: 8,          // 8 AM
+    endHour: 21,           // 9 PM
+    closedDays: [0],       // 0 = Sunday: those leads are told "tomorrow" (Monday)
+
+    // "within the next 15 minutes", or "tomorrow during business hours" after hours.
+    // The thank-you page shows it and the form sends it to GHL as `call_when`
+    // for the first text, so both always promise the same time.
+    when: function (now) {
+      now = now || new Date();
+      var self = this, hour = now.getHours();
+      var open = function (d) { return self.closedDays.indexOf(d.getDay()) === -1; };
+      if (open(now) && hour >= self.startHour && hour < self.endHour) return "within the next 15 minutes";
+      var next = new Date(now);
+      if (hour >= self.startHour || !open(now)) next.setDate(next.getDate() + 1);
+      while (!open(next)) next.setDate(next.getDate() + 1);
+      var days = Math.round((new Date(next).setHours(12, 0, 0, 0) - new Date(now).setHours(12, 0, 0, 0)) / 864e5);
+      var day = days === 0 ? "today" : days === 1 ? "tomorrow" : next.toLocaleDateString("en-US", { weekday: "long" });
+      return (days > 1 ? "on " : "") + day + " during business hours";
+    },
+  },
+
   // ── ROUTING ─────────────────────────────────────────────────────────────────
   routing: {
     // Income options shown in the income step of the form.
