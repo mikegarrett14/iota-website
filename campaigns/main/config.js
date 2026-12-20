@@ -63,25 +63,34 @@ const CONFIG = {
   },
 
   // ── SETUP CALL ──────────────────────────────────────────────────────────────
-  // Shown on the thank-you page. Hours are in the visitor's own time zone.
+  // Shown on the thank-you page. Hours are Braden's, in Mountain time, and match
+  // his "Work Hours" in GHL: change both together.
   // Change `fromNumber` here when Braden gets a direct number.
   setupCall: {
     fromNumber: "385-233-3871",
-    startHour: 8,          // 8 AM
-    endHour: 21,           // 9 PM
-    closedDays: [0],       // 0 = Sunday: those leads are told "tomorrow" (Monday)
+    timeZone: "America/Denver",
+    hours: {               // [open, close] on a 24-hour clock; no entry = closed
+      Mon: [8, 18], Tue: [8, 18], Wed: [8, 18], Thu: [8, 18], Fri: [8, 18],
+      Sat: [8, 13],
+    },
 
-    // "within the next 15 minutes", or "tomorrow during business hours" after hours.
+    isOpen: function (d) {
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: this.timeZone, weekday: "short", hour: "2-digit", hourCycle: "h23" })
+        .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      var h = this.hours[p.weekday], hour = parseInt(p.hour, 10);
+      return !!h && hour >= h[0] && hour < h[1];
+    },
+
+    // "within the next 15 minutes" while Braden is on, else the next day he is,
+    // named by the visitor's own calendar ("tomorrow during business hours").
     // The thank-you page shows it and the form sends it to GHL as `call_when`
     // for the first text, so both always promise the same time.
     when: function (now) {
       now = now || new Date();
-      var self = this, hour = now.getHours();
-      var open = function (d) { return self.closedDays.indexOf(d.getDay()) === -1; };
-      if (open(now) && hour >= self.startHour && hour < self.endHour) return "within the next 15 minutes";
+      if (this.isOpen(now)) return "within the next 15 minutes";
       var next = new Date(now);
-      if (hour >= self.startHour || !open(now)) next.setDate(next.getDate() + 1);
-      while (!open(next)) next.setDate(next.getDate() + 1);
+      for (var i = 0; i < 400 && !this.isOpen(next); i++) next = new Date(next.getTime() + 15 * 60000);
       var days = Math.round((new Date(next).setHours(12, 0, 0, 0) - new Date(now).setHours(12, 0, 0, 0)) / 864e5);
       var day = days === 0 ? "today" : days === 1 ? "tomorrow" : next.toLocaleDateString("en-US", { weekday: "long" });
       return (days > 1 ? "on " : "") + day + " during business hours";
