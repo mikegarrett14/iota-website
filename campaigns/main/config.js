@@ -38,7 +38,7 @@ const CONFIG = {
     funnelVideoEmbedUrl: "https://www.youtube.com/embed/p74u9cayZ5U?autoplay=1&mute=1",
 
     // VSL video embed on the high-intent offer page
-    vslVideoEmbedUrl: "https://www.youtube.com/embed/2xSZJrCm15k?autoplay=1&mute=1",
+    vslVideoEmbedUrl: "https://www.youtube.com/embed/97CJXTogfJ8?autoplay=1&mute=1",
 
     // VSL video embed on the low-intent offer page
     lowIntentVslVideoEmbedUrl: "https://www.youtube.com/embed/UTYkTG2WVsM?autoplay=1&mute=1",
