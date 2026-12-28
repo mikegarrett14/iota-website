@@ -102,15 +102,30 @@ const CONFIG = {
     // Income options shown in the income step of the form.
     // `score` is the lead colour sent to GHL as `recruiting_season`.
     incomeOptions: [
-      { label: "Under $200k/year",    value: "under_200k", intent: "low",  score: "red"    },
-      { label: "$200k - $500k/year",  value: "200k_500k",  intent: "low",  score: "yellow" },
-      { label: "$500k - $750k/year",  value: "500k_750k",  intent: "high", score: "green"  },
-      { label: "$750k+/year",         value: "750k_plus",  intent: "high", score: "green"  },
+      { label: "Under $250k/year",    value: "under_250k", band: "low",  intent: "low",  score: "red"    },
+      { label: "$250k - $500k/year",  value: "250k_500k",  band: "mid",  intent: "low",  score: "yellow" },
+      { label: "$500k - $750k/year",  value: "500k_750k",  band: "high", intent: "high", score: "green"  },
+      { label: "$750k+/year",         value: "750k_plus",  band: "high", intent: "high", score: "green"  },
     ],
 
+    // Lead colour = income band x industry group x team size (Zack, Dec 28).
+    // "big" = 10+ active reps, "small" = fewer than 10. Industries not listed
+    // in a group (roofing, windows, fiber, a typed "Other") score as "other".
+    // The `score` on each income option above is only a fallback.
+    scoreMatrix: {
+      industryGroups: {
+        d2d:       ["pest-control", "solar", "alarms"],
+        insurance: ["life-health-insurance"],
+      },
+      scores: {
+        low:  { d2d: { big: "red",    small: "red"    }, insurance: { big: "red",    small: "red"    }, other: { big: "red",    small: "red"    } },
+        mid:  { d2d: { big: "yellow", small: "orange" }, insurance: { big: "orange", small: "red"    }, other: { big: "orange", small: "red"    } },
+        high: { d2d: { big: "green",  small: "green"  }, insurance: { big: "yellow", small: "yellow" }, other: { big: "green",  small: "yellow" } },
+      },
+    },
+
     // Team size options shown in the step before income.
-    // A team under 10 active reps drops the lead to red — but only below the
-    // $500k bands, which score green on income alone regardless of team size.
+    // Team size feeds scoreMatrix below ("small" = fewer than 10 reps).
     // Remove this list to drop the team-size step from a campaign entirely.
     teamSizeOptions: [
       { label: "Fewer than 10 reps", value: "under_10", meetsRepMinimum: false },
@@ -123,28 +138,34 @@ const CONFIG = {
     // raw income band: red posts "low", yellow and green post "high". Without
     // this a yellow lead reaches the booking calendar but still posts
     // intent: "low", so GHL workflows that branch on intent tag it wrong.
-    intentFollowsScore: true,
+    intentFollowsScore: true,   // red posts "low"; orange, yellow and green post "high"
 
     // Send Meta's standard "Lead" event for anyone in a D2D or insurance
     // industry, regardless of score. Industry = "Other" fires the custom
     // "UnqualifiedLead" event instead.
     metaLeadTargetIndustryOnly: true,
 
-    // Overrides the above: Meta's "Lead" fires only for yellow/green leads in
+    // Overrides the above: Meta's "Lead" fires only for orange/yellow/green leads in
     // a D2D or insurance industry. Red or "Other" fires "UnqualifiedLead".
     // Ads optimise on Lead, so this keeps them learning from qualified leaders.
     metaLeadQualifiedOnly: true,
 
-    // Yellow and green both land here — VSL + booking calendar.
+    // Each colour lands on its own page, so each can be its own audience in
+    // Meta (by URL) and the green page can train the pixel on its own later.
+    // Green, yellow and orange all get the call + calendar; red gets none.
+    offerPages: {
+      green:  "/campaigns/main/offer.html",
+      yellow: "/campaigns/main/offer-yellow.html",
+      orange: "/campaigns/main/offer-orange.html",
+      red:    "/campaigns/main/offer-unqualified.html",
+    },
+
+    // Fire GreenLead / YellowLead / OrangeLead / RedLead custom pixel events.
+    metaColorEvents: true,
+
+    // Older keys, used only if offerPages is removed.
     offerPage: "/campaigns/main/offer.html",
-
-    // Not reachable from the funnel any more: routing sends yellow to
-    // offerPage, and this campaign has no orange band. The page is still
-    // live for anything that links to it directly.
     offerPageLowIntent: "/campaigns/main/offer-low-intent.html",
-
-    // Red leads don't qualify for a call — they get a blueprint with a
-    // built-in video tutorial instead of the booking calendar.
     offerPageUnqualified: "/campaigns/main/offer-unqualified.html",
   },
 

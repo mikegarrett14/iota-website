@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iota Media — Watch This Before You Check Your Email</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/styles.css?v=13" />
+  <script src="config.js?v=16"></script>
+  <style>
+    /* This page only: short hero so the calendar starts on the first screen of a phone */
+    .vsl-hero { min-height: 0; gap: 0.75rem; padding: 0.25rem 0 0; }
+    .vsl-hero-headline { font-size: clamp(1.5rem, 4.2vw, 2.6rem); line-height: 1.15; max-width: 820px; text-wrap: balance; }
+    .vsl-hero-reassure { font-size: clamp(0.95rem, 2vw, 1.15rem); line-height: 1.4; }
+    .vsl-hero-when { font-weight: 700; }
+    .calendar-section { padding-top: 0; border-top: none; }
+    .nowrap { white-space: nowrap; }
+    @media (max-width: 640px) { .vsl-wrapper { padding-top: 1rem; gap: 1rem; } }
+  </style>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wm33vflvsh");
+  </script>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WBWQE62B2V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WBWQE62B2V');
+  </script>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1298384508340315');
+  fbq('init', '1487537986860542'); // IOTA Media Ads pixel (new ad account)
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1298384508340315&ev=PageView&noscript=1"
+  />
+  <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1487537986860542&ev=PageView&noscript=1"/></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <!-- yellow leads land here (same as offer.html, its own URL so yellow can be its own Meta audience). Keep in step with offer.html. -->
+
+  <!-- ── STICKY BANNER ────────────────────────────────────────────────────── -->
+  <div class="vsl-banner vsl-banner--sticky">
+    <img class="vsl-banner-logo" src="../../shared/logo-white.svg" alt="Iota Media" />
+  </div>
+
+  <!-- ── OFFER PAGE ────────────────────────────────────────────────────────── -->
+  <div class="vsl-wrapper">
+
+    <section class="vsl-hero">
+      <h1 class="vsl-hero-headline"><span id="thankyou-headline">Congrats!</span> You qualify for a free 10&#8209;minute setup call.</h1>
+      <p class="vsl-hero-reassure vsl-hero-when" id="thankyou-when">We&rsquo;ll call you shortly to walk you through it.</p>
+      <p class="vsl-hero-reassure">Your blueprint is in your inbox. If you&rsquo;d rather pick a time instead of waiting for the call, grab a spot on the calendar below.</p>
+    </section>
+
+    <!-- Calendar — always visible -->
+    <div class="calendar-section calendar-section--always-visible" id="calendar-section">
+      <div class="calendar-embed-wrap" id="calendar-embed-wrap">
+        <div class="calendar-placeholder" id="calendar-placeholder">
+          <strong>&#3a5454; Calendar Embed</strong>
+          <span>Set <code>integrations.calendarEmbedUrl</code> in config.js</span>
+        </div>
+        <!-- Iframe injected by init script -->
+      </div>
+    </div>
+
+    <!-- VSL removed Dec 21 (ACQ): it is now homework sent after the Strategy Call is booked. -->
+
+  </div><!-- /vsl-wrapper -->
+
+  <script src="../../shared/funnel.js?v=16"></script>
+  <script>
+    (function () {
+      // Personalise the thank-you headline from URL param
+      var params = new URLSearchParams(window.location.search);
+      var firstName = params.get("fn");
+      if (firstName) {
+        var headline = document.getElementById("thankyou-headline");
+        if (headline) headline.textContent = "Congrats, " + firstName + "!";
+      }
+
+      // Say when we'll call, by the visitor's own clock
+      var call = CONFIG.setupCall, whenEl = document.getElementById("thankyou-when");
+      if (call && whenEl) {
+        whenEl.innerHTML = "We&rsquo;ll call you from <span class=\"nowrap\">" + call.fromNumber + "</span> " + call.when() + " to walk you through it.";
+      }
+
+      // Inject calendar if URL is set
+      var calUrl = CONFIG.integrations.calendarEmbedUrl;
+      if (calUrl) {
+        var calPlaceholder = document.getElementById("calendar-placeholder");
+        if (calPlaceholder) calPlaceholder.remove();
+
+        var wrap = document.getElementById("calendar-embed-wrap");
+        var calIframe = document.createElement("iframe");
+        calIframe.src = calUrl;
+        calIframe.style.width = "100%";
+        calIframe.style.border = "none";
+        calIframe.style.overflow = "hidden";
+        calIframe.style.display = "block";
+        calIframe.scrolling = "no";
+        wrap.appendChild(calIframe);
+
+        var calScript = document.createElement("script");
+        calScript.src = "https://system.iotacompany.com/js/form_embed.js";
+        calScript.type = "text/javascript";
+        document.body.appendChild(calScript);
+      }
+    })();
+  </script>
+</body>
+</html>

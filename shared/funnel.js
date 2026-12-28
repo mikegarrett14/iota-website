@@ -247,7 +247,19 @@
   // Starts from the income band's colour, then applies the rep-count gate:
   // a team under 10 active reps drops to red, but only below the $500k bands
   // (which score green and qualify on income alone).
+  // Campaigns with routing.scoreMatrix score by income band x industry group x
+  // team size instead (see campaigns/main/config.js).
   function computeLeadScore() {
+    var m = CONFIG.routing.scoreMatrix;
+    if (m && formData.incomeBand) {
+      var group = "other";
+      Object.keys(m.industryGroups || {}).forEach(function (g) {
+        if (m.industryGroups[g].indexOf(formData.industry) !== -1) group = g;
+      });
+      var row = (m.scores[formData.incomeBand] || {})[group];
+      var cell = row && row[repMinimumMet === false ? "small" : "big"];
+      if (cell) return cell;
+    }
     let score = formData.incomeScore;
     if (score !== "green" && repMinimumMet === false) score = "red";
     return score;
@@ -271,6 +283,7 @@
         formData.incomeValue = opt.value;
         formData.intent = opt.intent;
         formData.incomeScore = opt.score;
+        formData.incomeBand = opt.band;
 
         // Visual feedback, then reveal the final CTA.
         document.querySelectorAll("#income-options .option-btn").forEach(function (b) {
@@ -430,6 +443,12 @@
       } else {
         fbq("trackCustom", "UnqualifiedLead", { lead_score: leadScore });
       }
+      // One custom event per colour (GreenLead, YellowLead, OrangeLead, RedLead)
+      // so ads can later optimise on, or build audiences from, one colour.
+      if (CONFIG.routing.metaColorEvents) {
+        fbq("trackCustom", leadScore.charAt(0).toUpperCase() + leadScore.slice(1) + "Lead",
+          { lead_score: leadScore, industry: formData.industry });
+      }
       var bigTeam = formData.teamSizeValue === "25_49" || formData.teamSizeValue === "50_plus";
       if (CONFIG.routing.metaLeadQualifiedOnly && leadScore === "green" && inTargetIndustry && bigTeam) {
         fbq("trackCustom", "TopLeader");
@@ -444,9 +463,11 @@
     if (endpoint) {
       const payload = Object.assign({}, formData);
       delete payload.incomeScore;
-      // Other industry always scores red regardless of income or team size.
+      delete payload.incomeBand;
+      // Other industry always scores red regardless of income or team size,
+      // unless the campaign scores it through routing.scoreMatrix.
       // Payload only — it doesn't change which page the lead lands on.
-      if (payload.industry === "other") {
+      if (payload.industry === "other" && !CONFIG.routing.scoreMatrix) {
         payload.recruiting_season = "red";
       }
       // Send the typed value so GHL shows the real industry name
@@ -483,7 +504,10 @@
     // Red never sees a calendar; yellow and green both get the offer page.
     // Campaigns that still score orange keep their separate low-intent page.
     var page;
-    if (leadScore === "red") {
+    var pages = CONFIG.routing.offerPages;
+    if (pages && pages[leadScore]) {
+      page = pages[leadScore];
+    } else if (leadScore === "red") {
       page = CONFIG.routing.offerPageUnqualified;
     } else if (leadScore === "orange" && CONFIG.routing.offerPageLowIntent) {
       page = CONFIG.routing.offerPageLowIntent;
