@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IOTA Media: Grab a time with us</title>
+  <meta name="description" content="You were referred to IOTA Media. Tell us a little about your team, then grab a time to talk social media recruiting and your personal brand." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/styles.css?v=12" />
+  <script src="/campaigns/main/config.js?v=16"></script>
+  <style>
+    /* Referral page (Zack, Dec 29): one short form with the guide's questions, then the calendar. */
+    .ref-wrap { max-width: 640px; margin: 0 auto; padding: 28px 18px 56px; }
+    .ref-head { text-align: center; margin-bottom: 22px; }
+    .ref-head .ref-from { display: inline-block; color: #8a6d1f; font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: rgba(168,132,44,.12); margin-bottom: 14px; }
+    .ref-head h1 { font-size: clamp(1.6rem, 4.6vw, 2.3rem); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
+    .ref-head p { font-size: 1.1rem; line-height: 1.5; margin: 0 auto; max-width: 30rem; opacity: .9; text-wrap: pretty; }
+    .ref-card { background: #fff; border: 1px solid rgba(0,0,0,.08); box-shadow: 0 6px 24px rgba(0,0,0,.05); border-radius: 16px; padding: 22px 20px; }
+    .ref-q { font-weight: 700; font-size: 1rem; margin: 20px 0 10px; }
+    .ref-q:first-child { margin-top: 0; }
+    .ref-card input[type=text], .ref-card input[type=email], .ref-card input[type=tel] { width: 100%; box-sizing: border-box; }
+    .ref-card .input-row { display: flex; gap: 10px; }
+    .ref-card .input-row input { flex: 1; min-width: 0; }
+    .ref-card .stack > * + * { margin-top: 10px; }
+    .ref-card .option-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ref-card .input-row { flex-direction: row !important; }
+    .ref-card .option-btn { padding: 12px 10px; font-size: .95rem; text-align: center; }
+    .ref-card .option-btn { margin: 0; }
+    .ref-card .cta-btn { width: 100%; margin-top: 22px; }
+    .ref-note { text-align: center; font-size: .9rem; opacity: .75; margin-top: 12px; }
+    .ref-cal-head { text-align: center; margin: 6px 0 16px; }
+    .ref-cal-head h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); margin: 0 0 8px; }
+    .ref-cal-head p { margin: 0; opacity: .85; }
+    #ref-cal iframe { width: 100%; border: 0; border-radius: 12px; background: #fff; height: 1400px; }
+    @media (max-width: 600px) { #ref-cal iframe { height: 1500px; } }
+    .hidden { display: none !important; }
+  </style>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WBWQE62B2V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WBWQE62B2V');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wm33vflvsh");
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="/"><img src="../../shared/logo-white.svg" alt="IOTA Media" /></a>
+    </div>
+  </nav>
+
+  <main class="ref-wrap">
+
+    <!-- ── STEP 1: a few questions ──────────────────────────────────────── -->
+    <section id="ref-form">
+      <div class="ref-head">
+        <span class="ref-from hidden" id="ref-from"></span>
+        <h1>We&rsquo;re excited to map out your social media recruiting plan.</h1>
+        <p>A few quick questions first, so we can make sure we can actually help you.</p>
+      </div>
+
+      <div class="ref-card">
+        <p class="ref-q">What&rsquo;s your name?</p>
+        <div class="input-row">
+          <input type="text" id="first-name" placeholder="First name" autocomplete="given-name" />
+          <input type="text" id="last-name" placeholder="Last name" autocomplete="family-name" />
+        </div>
+
+        <p class="ref-q">How do we reach you?</p>
+        <div class="stack">
+          <input type="email" id="email" placeholder="Email" autocomplete="email" />
+          <input type="tel" id="phone" placeholder="Phone (555) 000-0000" autocomplete="tel" />
+          <input type="text" id="instagram" placeholder="Instagram handle (optional)" autocapitalize="off" />
+        </div>
+
+        <p class="ref-q">What industry are you in?</p>
+        <div class="option-list" data-field="industry">
+          <button type="button" class="option-btn" data-value="life-health-insurance">Life/Health Insurance</button>
+          <button type="button" class="option-btn" data-value="roofing">Roofing</button>
+          <button type="button" class="option-btn" data-value="windows">Windows</button>
+          <button type="button" class="option-btn" data-value="alarms">Alarms</button>
+          <button type="button" class="option-btn" data-value="pest-control">Pest Control</button>
+          <button type="button" class="option-btn" data-value="solar">Solar</button>
+          <button type="button" class="option-btn" data-value="fiber">Fiber</button>
+          <button type="button" class="option-btn" data-value="other">Other</button>
+        </div>
+        <input type="text" id="industry-other" class="hidden" placeholder="Which industry?" style="margin-top:10px" />
+
+        <p class="ref-q">How many active reps are on your team?</p>
+        <div class="option-list" data-field="team" id="team-options"></div>
+
+        <p class="ref-q">What&rsquo;s your annual income?</p>
+        <div class="option-list" data-field="income" id="income-options"></div>
+
+        <p class="error-msg" id="error-msg"></p>
+        <button type="button" class="cta-btn" id="ref-submit">SEE AVAILABLE TIMES</button>
+      </div>
+      <p class="disclaimer">By providing your information you consent to IOTA Media contacting you by phone, text, or email. We do not sell your personal information. By submitting this form you agree to our Privacy Policy and Terms of Service.</p>
+    </section>
+
+    <!-- ── STEP 2: pick a time ──────────────────────────────────────────── -->
+    <section id="ref-book" class="hidden">
+      <div class="ref-cal-head">
+        <h2 id="ref-book-title">Thanks! Now grab a time.</h2>
+        <p>Your 1-hour recruiting and personal brand strategy call.</p>
+      </div>
+      <div id="ref-cal"></div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    // Referral codes from the platform's referral push (scripts/server/referral_push.py). Unknown codes still work,
+    // the page just doesn't name who sent them.
+    var REFERRERS = {"braidenm":"Braiden","brentonc":"Brenton","chrism":"Chris","danielv":"Daniel","davide":"David","erikp":"Erik","garrettg":"Garrett","hunterr":"Hunter","isaacc":"Isaac","jadenp":"Jaden","jayr":"Jay","joeg":"Joe","kolbya":"Kolby","levib":"Levi","marcust":"Marcus","mateoe":"Mateo","nicko":"Nick","rayz":"Ray","victore":"Victor","zacks":"Zack","cades":"Cade","joshj":"Josh","lincolns":"Lincoln","sydneym":"Sydney"};
+
+    var params = new URLSearchParams(location.search);
+    var data = { source: "referral", utm_medium: "referral" };
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (params.get(k)) data[k] = params.get(k); });
+    // /referral/jayr works too, same as ?utm_source=ref-jayr
+    var pathCode = (location.pathname.split("/referral/")[1] || "").replace(/\/.*$/, "");
+    if (!data.utm_source && pathCode) data.utm_source = "ref-" + pathCode;
+    var code = (data.utm_source || "").replace(/^ref-/, "").toLowerCase();
+    if (code) data.referred_by = code;
+    var who = REFERRERS[code];
+    if (who) {
+      var tag = document.getElementById("ref-from");
+      tag.textContent = who + " sent you our way";
+      tag.classList.remove("hidden");
+    }
+
+    // Same answer lists and scoring as the ad guide (campaigns/main/config.js), so a referral lands in GHL and the
+    // platform exactly like an ad lead. Referrals always get the calendar, whatever the score.
+    // Referrals book the full 1-hour discovery call (Zack, Dec 29), not the 10-15 min setup call the ads use.
+    var CAL = "https://system.iotacompany.com/widget/booking/GoCq2BJzcL64l8T7lEba";
+    var R = CONFIG.routing;
+    function fill(id, opts, key) {
+      var box = document.getElementById(id);
+      opts.forEach(function (o) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "option-btn"; b.textContent = o.label; b.dataset.value = o.value;
+        box.appendChild(b);
+      });
+    }
+    fill("team-options", R.teamSizeOptions);
+    fill("income-options", R.incomeOptions);
+
+    var pick = {};
+    document.querySelectorAll(".option-list").forEach(function (list) {
+      list.addEventListener("click", function (e) {
+        var b = e.target.closest(".option-btn"); if (!b) return;
+        list.querySelectorAll(".option-btn").forEach(function (x) { x.classList.remove("selected"); });
+        b.classList.add("selected");
+        pick[list.dataset.field] = b.dataset.value;
+        if (list.dataset.field === "industry") {
+          var other = document.getElementById("industry-other");
+          other.classList.toggle("hidden", b.dataset.value !== "other");
+          if (b.dataset.value === "other") other.focus();
+        }
+      });
+    });
+
+    function val(id) { return (document.getElementById(id).value || "").trim(); }
+    function err(msg, id) {
+      document.getElementById("error-msg").textContent = msg;
+      if (id) { var el = document.getElementById(id); el.classList.add("error"); el.focus(); }
+      return false;
+    }
+    function score(incomeBand, industry, small) {
+      var m = R.scoreMatrix, group = "other";
+      Object.keys(m.industryGroups).forEach(function (g) { if (m.industryGroups[g].indexOf(industry) !== -1) group = g; });
+      var row = (m.scores[incomeBand] || {})[group];
+      return (row && row[small ? "small" : "big"]) || "red";
+    }
+
+    document.getElementById("ref-submit").addEventListener("click", function () {
+      document.querySelectorAll(".error").forEach(function (el) { el.classList.remove("error"); });
+      var first = val("first-name"), last = val("last-name"), email = val("email"), phone = val("phone");
+      if (!first || !last) return err("Please enter your first and last name.", !first ? "first-name" : "last-name");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err("Please enter a valid email address.", "email");
+      if (phone.replace(/\D/g, "").length < 7) return err("Please enter a valid phone number.", "phone");
+      if (!pick.industry) return err("Please pick your industry.");
+      if (pick.industry === "other" && !val("industry-other")) return err("Please type your industry.", "industry-other");
+      if (!pick.team) return err("Please pick your team size.");
+      if (!pick.income) return err("Please pick your annual income.");
+      document.getElementById("error-msg").textContent = "";
+
+      var team = R.teamSizeOptions.filter(function (o) { return o.value === pick.team; })[0];
+      var inc = R.incomeOptions.filter(function (o) { return o.value === pick.income; })[0];
+      var color = score(inc.band, pick.industry, team.meetsRepMinimum === false);
+      var payload = Object.assign({}, data, {
+        firstName: first, lastName: last, email: email, phone: phone,
+        instagram: val("instagram").replace(/^@/, ""),
+        industry: pick.industry === "other" ? val("industry-other") : pick.industry,
+        team_size: team.label, teamSizeValue: team.value,
+        incomeLabel: inc.label, incomeValue: inc.value,
+        recruiting_season: color, intent: color === "red" ? "low" : "high",
+      });
+      if (CONFIG.setupCall) payload.call_when = CONFIG.setupCall.when();
+      try { localStorage.setItem("iotaLead", JSON.stringify(payload)); } catch (e) {}
+      if (typeof gtag === "function") gtag("event", "referral_form_submit", { referred_by: code || "unknown", lead_score: color });
+
+      // ?test=1 previews the page without sending a lead anywhere.
+      if (!params.has("test")) {
+        var hook = CONFIG.integrations.formWebhookUrl, alert = CONFIG.integrations.leadAlertUrl;
+        var body = JSON.stringify(payload);
+        if (hook) fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }).catch(function () {});
+        if (alert) {
+          var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+          fetch(alert, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({}, payload, { tz: tz })), keepalive: true }).catch(function () {});
+        }
+      }
+      showCalendar(payload);
+    });
+
+    function showCalendar(p) {
+      document.getElementById("ref-form").classList.add("hidden");
+      document.getElementById("ref-book").classList.remove("hidden");
+      document.getElementById("ref-book-title").textContent = "Thanks, " + p.firstName + "! Now grab a time.";
+      window.scrollTo(0, 0);
+      var q = new URLSearchParams({ first_name: p.firstName, last_name: p.lastName, email: p.email, phone: p.phone });
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (p[k]) q.set(k, p[k]); });
+      var f = document.createElement("iframe");
+      f.src = CAL + "?" + q.toString();
+      f.title = "Pick a time"; f.id = "ghl-cal"; f.scrolling = "no";
+      document.getElementById("ref-cal").appendChild(f);
+      // Same height handshake the join pages use for the GHL widget.
+      var origin = new URL(f.src).origin, fitted = false;
+      var hello = "[iFrameSizer]ghl-cal:8:false:false:32:true:true:null:bodyOffset:null:null:0:false:parent:scroll:false";
+      f.addEventListener("load", function () {
+        var tries = 0;
+        (function retry() { if (fitted || tries++ > 20) return; try { f.contentWindow.postMessage(hello, origin); } catch (e) {} setTimeout(retry, 500); })();
+      });
+      window.addEventListener("message", function (e) {
+        if (e.origin !== origin || typeof e.data !== "string") return;
+        var m = e.data.match(/^\[iFrameSizer\]ghl-cal:(\d+(?:\.\d+)?):/);
+        if (m) { fitted = true; f.style.height = Math.ceil(parseFloat(m[1])) + "px"; }
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
